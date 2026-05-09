@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neha Sahithi — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1410;
+    --terracotta: #C4622D;
+    --sage: #6B8C6E;
+    --warm-gray: #8C8279;
+    --light-terracotta: #F0D5C8;
+    --card-bg: #FDFAF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,20,16,0.08);
+  }
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 3rem 3rem;
+    gap: 4rem;
+  }
+  .hero-text { animation: fadeUp 0.9s ease both; }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--terracotta); }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 42ch;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--terracotta); transform: translateY(-2px); }
+  .hero-visual {
+    animation: fadeUp 0.9s 0.2s ease both;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(26,20,16,0.08);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--terracotta);
+  }
+  .hero-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 0.4rem;
+  }
+  .hero-card-value {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .stat {
+    background: var(--light-terracotta);
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.5rem;
+    color: var(--terracotta);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.6;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 4rem;
+    color: var(--light-terracotta);
+    line-height: 1;
+  }
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.25rem;
+    color: var(--ink);
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: rgba(26,20,16,0.1);
+    margin-left: 1rem;
+    align-self: center;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--warm-gray);
+    margin-bottom: 1.25rem;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+  .skills-block { display: flex; flex-direction: column; gap: 1rem; }
+  .skill-category { margin-bottom: 0.5rem; }
+  .skill-cat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.6rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: var(--card-bg);
+    border: 1px solid rgba(26,20,16,0.1);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .skill-tag:hover { background: var(--light-terracotta); border-color: var(--terracotta); }
+
+  /* HACKATHONS */
+  .hackathons-bg { background: var(--ink); color: var(--cream); }
+  .hackathons-bg .section-title { color: var(--cream); }
+  .hackathons-bg .section-num { color: rgba(245,240,232,0.1); }
+  .hackathons-bg .section-line { background: rgba(245,240,232,0.15); }
+  .hackathon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .hackathon-card {
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 1.75rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .hackathon-card:hover {
+    border-color: var(--terracotta);
+    transform: translateY(-4px);
+  }
+  .hackathon-year {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+  .hackathon-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .hackathon-role {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+  .hackathon-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.65);
+  }
+  .hackathon-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--terracotta);
+    color: var(--cream);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(26,20,16,0.08);
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,20,16,0.08); }
+  .project-card:first-child {
+    grid-column: span 2;
+    background: var(--light-terracotta);
+    border-color: var(--terracotta);
+  }
+  .project-number {
+    font-family: 'Instrument Serif', serif;
+    font-size: 3rem;
+    color: rgba(26,20,16,0.06);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .project-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .project-stack {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.75rem;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--warm-gray);
+  }
+
+  /* EXPERIENCE */
+  .experience-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(26,20,16,0.08);
+    align-items: start;
+  }
+  .exp-item:first-child { border-top: 1px solid rgba(26,20,16,0.08); }
+  .exp-period {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    padding-top: 0.25rem;
+  }
+  .exp-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .exp-org {
+    font-size: 0.78rem;
+    color: var(--terracotta);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.6rem;
+  }
+  .exp-desc {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--warm-gray);
+  }
+
+  /* CONTACT */
+  .contact-section { background: var(--terracotta); }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-section .section-num { color: rgba(245,240,232,0.15); }
+  .contact-section .section-line { background: rgba(245,240,232,0.2); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-tagline {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.5rem;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .contact-tagline em { font-style: italic; opacity: 0.7; }
+  .contact-email {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.8);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245,240,232,0.3);
+    padding-bottom: 0.2rem;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: var(--cream); }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(245,240,232,0.1);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+    border: 1px solid rgba(245,240,232,0.15);
+  }
+  .contact-link:hover { background: rgba(245,240,232,0.2); }
+  .contact-link span { opacity: 0.6; font-size: 0.75rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(26,20,16,0.08);
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card:first-child { grid-column: span 1; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Neha Sahithi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#hackathons">Hackathons</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Computer Science · Anurag University · 2026</p>
+    <h1 class="hero-name">
+      Neha<br><em>Sahithi</em><br>Kesarapu
+    </h1>
+    <p class="hero-desc">
+      Fresher in full-stack development & AI, building purposeful tech — from AI tools for farmers to mental health platforms for students.
+    </p>
+    <a href="#contact" class="hero-cta">Get in touch →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-label">Currently based in</div>
+      <div class="hero-card-value">Hyderabad, Telangana</div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Looking for</div>
+      <div class="hero-card-value">Full-time Tech Roles</div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Hackathons</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Team Members Led</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Event Attendees</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I'm a passionate computer science fresher from Anurag University with a deep interest in <strong>full-stack development and artificial intelligence</strong>. From a young age, I was drawn to mathematics and the satisfaction of solving complex problems — that curiosity evolved into a love for building tech that matters.</p>
+      <p>I don't just build things for practice. My projects — an <strong>AI agronomist for farmers</strong>, a <strong>mental health platform for students</strong>, a <strong>civic issue reporting system</strong> — tackle real problems faced by real people. I believe there are still so many problems left for technology to solve, and I want to be part of that work.</p>
+      <p>Outside tech, I'm a <strong>trained classical dancer</strong>, which taught me discipline, consistency, and grace under pressure. I also sketch, play games, read, and find that creative hobbies make me a better problem-solver.</p>
+    </div>
+    <div class="skills-block">
+      <div class="skill-category">
+        <div class="skill-cat-label">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React.js</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">HTML/CSS</span>
+          <span class="skill-tag">Firebase Studio</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Backend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Firebase Firestore</span>
+          <span class="skill-tag">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Cloud & AI</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS Cloud</span>
+          <span class="skill-tag">Google Cloud</span>
+          <span class="skill-tag">Vision AI</span>
+          <span class="skill-tag">Salesforce / AgentForce</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-label">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">Blender</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HACKATHONS -->
+<section id="hackathons" class="hackathons-bg">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Hackathons</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="hackathon-grid fade-in">
+    <div class="hackathon-card">
+      <div class="hackathon-year">Nov 2024</div>
+      <div class="hackathon-name">Innoquest</div>
+      <div class="hackathon-role">Team Lead · Frontend Developer</div>
+      <div class="hackathon-desc">Built an AI-based real-time captioning app for hearing-impaired users using Flask, PostgreSQL & Speech-to-Text AI. Reduced transcription errors by 30%.</div>
+      <span class="hackathon-badge">Finalist</span>
+    </div>
+    <div class="hackathon-card">
+      <div class="hackathon-year">Dec 2024</div>
+      <div class="hackathon-name">Hack Attack</div>
+      <div class="hackathon-role">Team Lead · Frontend Developer</div>
+      <div class="hackathon-desc">Developed a Skill Exchange Platform with intelligent real-time user matching using Flask & MongoDB. Improved backend response time by 40%.</div>
+    </div>
+    <div class="hackathon-card">
+      <div class="hackathon-year">2025</div>
+      <div class="hackathon-name">Smart India Hackathon</div>
+      <div class="hackathon-role">Team Lead · Binary Brigade</div>
+      <div class="hackathon-desc">AI-powered mental health platform for students with anonymous login, E2E encryption, AI chatbot triage & institutional early-warning analytics. Built on React.js + Node.js.</div>
+    </div>
+    <div class="hackathon-card">
+      <div class="hackathon-year">2026</div>
+      <div class="hackathon-name">Agent X</div>
+      <div class="hackathon-role">Team Lead · Arcus</div>
+      <div class="hackathon-desc">End-to-end AI Loan Application Tracking System on Salesforce with AgentForce AI, no-code automation flows & real-time dashboards.</div>
+    </div>
+    <div class="hackathon-card">
+      <div class="hackathon-year">2026</div>
+      <div class="hackathon-name">Google Cloud Agentic AI Day</div>
+      <div class="hackathon-role">Team Lead · Byte Breaker</div>
+      <div class="hackathon-desc">"Civic Lens" — citizen civic-issue reporting platform with geo-tagged photos, Vision AI spam prevention, Google Maps integration & community karma system.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <div class="project-name">Kisan AI</div>
+      <div class="project-stack">WhatsApp · AI · &lt;50MB Model · Local Language NLP</div>
+      <div class="project-desc">An AI agronomist in your pocket. Farmers send a photo of their field on WhatsApp and instantly receive advice in their local language — crop yield estimates, pest risks, and harvest timing. Built as a lightweight model under 50MB to work on low-end devices with minimal internet. Designed for India's underserved rural farming communities.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <div class="project-name">Blog Application</div>
+      <div class="project-stack">Full-Stack · REST API · Auth · CRUD</div>
+      <div class="project-desc">A fully functional blogging platform with user authentication, role-based access, and complete CRUD operations. Built with a REST API backend and a responsive frontend.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <div class="project-name">Trello Clone</div>
+      <div class="project-stack">React · State Management · Drag & Drop</div>
+      <div class="project-desc">A drag-and-drop task management board replicating core Trello features — multiple lists, card management, and real-time UI updates with component-based architecture.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <div class="project-name">Artisan Handicraft Website</div>
+      <div class="project-stack">E-Commerce · UI Design · Accessibility</div>
+      <div class="project-desc">An e-commerce-style product showcase for small artisan businesses — clean UI, intuitive navigation, and accessible design to give local craftspeople a professional online presence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Experience & Leadership</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="experience-list fade-in">
+    <div class="exp-item">
+      <div class="exp-period">2023 – Present</div>
+      <div>
+        <div class="exp-title">Web Lead</div>
+        <div class="exp-org">Game Development Club · Anurag University</div>
+        <div class="exp-desc">Led a team of 10+ student developers. Organised 3+ technical events including a Blender 3D workshop, gaming competition, and game jam — collectively drawing 100–200 participants per event.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">2023 – Present</div>
+      <div>
+        <div class="exp-title">NSS Member</div>
+        <div class="exp-org">National Service Scheme · Anurag University</div>
+        <div class="exp-desc">Participated in Blood Donation Camp, Village Health Awareness Programs (hygiene & sanitation education in rural communities), Ramakrishna Math visits, farmers' awareness drives, and a safe water rally.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">2023 – Present</div>
+      <div>
+        <div class="exp-title">Member</div>
+        <div class="exp-org">Entrepreneurship Cell · Anurag University</div>
+        <div class="exp-desc">Assisted in organising startup incubation programmes, pitching events, and mentorship sessions connecting student founders with industry professionals.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">2023</div>
+      <div>
+        <div class="exp-title">AWS Cloud Virtual Internship</div>
+        <div class="exp-org">EduSkills Foundation · in partnership with Amazon Web Services</div>
+        <div class="exp-desc">Gained hands-on exposure to core AWS services including cloud computing fundamentals, storage, networking, and deployment. Applied learnings to hackathon and project architectures.</div>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-period">2021 – 2023</div>
+      <div>
+        <div class="exp-title">Mess Committee Coordinator</div>
+        <div class="exp-org">Excellencia Junior College · Shamirpet</div>
+        <div class="exp-desc">Managed weekly food timetable planning, collected student feedback and complaints, liaised with the mess department and external food vendors during college events to ensure smooth catering operations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid fade-in">
+    <div>
+      <div class="contact-tagline">Open to opportunities<br><em>across South India.</em></div>
+      <a href="mailto:nehasahithikesarapu@gmail.com" class="contact-email">nehasahithikesarapu@gmail.com</a>
+      <br><br>
+      <p style="font-size:0.82rem; color:rgba(245,240,232,0.6); line-height:1.7;">
+        Based in Hyderabad · Willing to relocate · Available for onsite travel
+      </p>
+    </div>
+    <div class="contact-links">
+      <a href="https://github.com/NehaSahithi" class="contact-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+        <span style="margin-left:auto">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/nehasahithi" class="contact-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+        <span style="margin-left:auto">→</span>
+      </a>
+      <a href="mailto:nehasahithikesarapu@gmail.com" class="contact-link">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Me
+        <span style="margin-left:auto">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Neha Sahithi Kesarapu</span>
+  <span>Built with purpose · Hyderabad, India</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
